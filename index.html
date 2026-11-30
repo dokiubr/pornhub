@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Por que?</title>
+    <!-- Carregando Tailwind CSS para layout responsivo e utilitários -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carregando fonte Inter para tipografia limpa e moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <script>
+        // Configuração personalizada do Tailwind para incluir nossas animações suaves
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'mysterious-float': 'float 6s ease-in-out infinite',
+                        'text-pulse': 'textPulse 3.5s ease-in-out infinite',
+                        'spin-slow': 'spin 20s linear infinite',
+                        'spin-reverse-slow': 'spinReverse 25s linear infinite',
+                        'rise': 'rise linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        rise: {
+                            '0%': { transform: 'translateY(0) scale(0.8)', opacity: '0' },
+                            '15%': { opacity: '0.6' },
+                            '85%': { opacity: '0.4' },
+                            '100%': { transform: 'translateY(-105vh) scale(1.2)', opacity: '0' },
+                        },
+                        textPulse: {
+                            '0%, 100%': { 
+                                opacity: '0.45', 
+                                transform: 'translateY(0px) scale(0.99)',
+                                textShadow: '0 0 8px rgba(255, 255, 255, 0.1)'
+                            },
+                            '50%': { 
+                                opacity: '1', 
+                                transform: 'translateY(-3px) scale(1.01)',
+                                textShadow: '0 0 20px rgba(255, 255, 255, 0.5)'
+                            },
+                        },
+                        spinReverse: {
+                            '0%': { transform: 'rotate(360deg)' },
+                            '100%': { transform: 'rotate(0deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#000000] text-white min-h-screen w-full flex flex-col items-center justify-center p-6 overflow-hidden select-none relative">
+
+    <!-- Container para as partículas sutis flutuando no fundo -->
+    <div id="particles-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true"></div>
+
+    <!-- Container principal centralizado -->
+    <main class="relative z-10 flex flex-col items-center justify-center max-w-lg w-full text-center space-y-3">
+        
+        <!-- Texto animado principal -->
+        <p class="text-white text-lg sm:text-xl md:text-2xl font-light tracking-wider animate-text-pulse px-4">
+            porque diabos você clicou no botão
+        </p>
+
+        <!-- Assinatura bem pequena e sutil abaixo do texto -->
+        <span class="text-white/30 text-[10px] sm:text-xs font-light tracking-[0.25em] lowercase">
+            dokiu
+        </span>
+
+    </main>
+
+    <!-- Script para gerar as bolinhas bem pequenas subindo no fundo -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('particles-container');
+            const particleCount = 45; // Quantidade sutil para manter o minimalismo
+
+            for (let i = 0; i < particleCount; i++) {
+                const dot = document.createElement('span');
+                
+                // Tamanhos bem pequenos (entre 1px e 2.5px)
+                const size = (Math.random() * 1.5 + 1).toFixed(2);
+                // Posição horizontal aleatória
+                const left = (Math.random() * 100).toFixed(2);
+                // Duração lenta e variada para movimento orgânico (entre 10s e 24s)
+                const duration = (Math.random() * 14 + 10).toFixed(2);
+                // Atraso negativo para que a tela já comece com partículas espalhadas
+                const delay = -(Math.random() * 24).toFixed(2);
+
+                dot.className = 'absolute rounded-full bg-white/50 animate-rise shadow-[0_0_4px_rgba(255,255,255,0.6)]';
+                dot.style.width = `${size}px`;
+                dot.style.height = `${size}px`;
+                dot.style.left = `${left}%`;
+                dot.style.bottom = '-10px';
+                dot.style.animationDuration = `${duration}s`;
+                dot.style.animationDelay = `${delay}s`;
+
+                container.appendChild(dot);
+            }
+        });
+    </script>
+
+</body>
+</html>
